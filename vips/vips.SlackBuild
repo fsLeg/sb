@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="vips"
-VERSION="8.18.8"
+VERSION="8.19.0"
 BUILD="${BUILD:-1}"
 DESCRIPTION="fast image processing library with low memory needs"
 HOMEPAGE="https://www.libvips.org/"
 DOWNLOAD="https://github.com/libvips/libvips/releases/download/v${VERSION}/${PRGNAM}-${VERSION}.tar.xz"
-SHA256SUM="7871fc98498d90879d866b7de46cb52209dc859de7662dd6f596e7b0ff95014b"
+SHA256SUM="a2eb91459bd12bbe25c5a76e186efb410f56291bec4b8939a40f80228c153464"
 OPTIONAL=(gi-docgen highway libheif libjxl libspng matio)
 
 unpack () {
