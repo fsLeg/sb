@@ -1,17 +1,20 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="llama-swap"
-VERSION="278"
+VERSION="279"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Model swapping for local LLM servers"
 HOMEPAGE="https://github.com/mostlygeek/llama-swap"
 DOWNLOAD="https://github.com/mostlygeek/llama-swap/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="66505e0c978a45052cf4eb2806c3e2be39427624c6a4efef14348be042a1d445"
+SHA256SUM="28b732c0334d1ae3fde8cf349860e55ccaa7ffb593229a98cec5b31c10066316"
 BUILD_REQUIRES=(google-go-lang "nodejs|nodejs22|nodejs24-bin")
 SUGGESTS=(llama.cpp ollama stable-diffusion.cpp)
 
 unpack () {
   $UNTAR $CWD/$PRGNAM-$VERSION.tar.gz
+
+  # enable CFLAGS
+  sed -i 's/CGO_ENABLED=0/CGO_ENABLED=1/' $PRGNAM-$VERSION/Makefile
 
   # sidestep git requirement
   rm -rf $TMP/.bin
