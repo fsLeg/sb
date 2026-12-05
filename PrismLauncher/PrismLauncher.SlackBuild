@@ -7,9 +7,9 @@ DESCRIPTION="Open Source Minecraft launcher"
 HOMEPAGE="https://prismlauncher.org/"
 DOWNLOAD="https://github.com/${PRGNAM}/${PRGNAM}/archive/${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
 SHA256SUM="a844bef7a5de713ba5e3cccddb97d1ce266b105d109869dbb1af4c3657b39839"
-REQUIRES=(qt6 gamemode tomlplusplus cmark)
+REQUIRES=(qt6)
 BUILD_REQUIRES=(cmake-opt "gcc >= 12" "jdk|openjdk8|zulu-openjdk8|jdk11|OpenJDK11|zulu-openjdk11|OpenJDK17|zulu-openjdk17|jdk19|OpenJDK21|zulu-openjdk21|jdk23|zulu-openjdk25")
-OPTIONAL=(scdoc)
+OPTIONAL=(gamemode scdoc)
 CONFLICTS=(PrismLauncher-Unlocked)
 SUGGESTS=(glfw3 flite orca)
 PKGVER="${VERSION//-/.}" # fix package name for pre-releases
@@ -33,20 +33,20 @@ unpack () {
 
 build () {
   # the linker chokes if there's no "-ldl" ldflag; -current doesn't need this
-  cmake -B build \
+  cmake --preset default \
         -Wno-dev \
         -DENABLE_LTO="ON" \
         -DCMAKE_C_FLAGS="$SLKCFLAGS" \
         -DCMAKE_CXX_FLAGS="$SLKCFLAGS" \
         -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS -ldl" \
-        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_DEFAULT_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="$_PREFIX" \
         -DLIB_SUFFIX="$LIBDIRSUFFIX" \
         -DMAN_INSTALL_DIR="$_PREFIX/man" \
         -DLauncher_BUILD_PLATFORM="slackware" \
         -DLauncher_ENABLE_JAVA_DOWNLOADER="ON" \
         -DBUILD_TESTING="OFF"
-  cmake --build build
+  cmake --build --preset default
 
   DESTDIR=$PKG cmake --install build
   install -Dm644 -t $PKGDOC \

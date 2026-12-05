@@ -19,6 +19,7 @@ you can use to install an appropriate version locally.
 1.16 or older:     JRE 8
 
 Optional dependencies are:
+- gamemode: Feral GameMode support
 - scdoc: if present at build time, a man page for PrismLauncher will be
          generated
 - glfw3: use system GLFW libraries
