@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="3proxy"
-VERSION="1.0.4"
+VERSION="1.0.5"
 BUILD="${BUILD:-1}"
 DESCRIPTION="tiny free proxy server"
 HOMEPAGE="https://3proxy.org/"
 DOWNLOAD="https://github.com/3proxy/3proxy/archive/${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="b6a4ee624216d83be6dbadb64e2d5ccc7fbd19c96704bb6dc319d489d14c4cc5"
+SHA256SUM="a3ffd3f977306f9d35b4e09eefa35134355e35c7b91650e154336aaa0173c913"
 
 unpack () {
   check_gid proxy 396
