@@ -1,19 +1,22 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="qownnotes"
-VERSION="26.12.2"
+VERSION="26.12.9"
 BUILD="${BUILD:-1}"
 DESCRIPTION="notepad with markdown support and Nextcloud integration"
 HOMEPAGE="https://www.qownnotes.org/"
 DOWNLOAD="https://github.com/pbek/QOwnNotes/releases/download/v${VERSION}/${PRGNAM}-${VERSION}.tar.xz"
-SHA256SUM="9a09ea3733e24dfa24354964ef968542f19bff62f756f03831667d3cc024f289"
+SHA256SUM="369641b26ae486fd358650371ebd961d9a4b3c2ad6973da2b7a9a621897e95b4"
 OPTIONAL=(Botan libgit2 qt6)
 
 unpack () {
   $UNTAR $CWD/$PRGNAM-$VERSION.tar.xz
 
   # Set the release string to disable the update check
-  echo '#define RELEASE "SlackBuild"' > release.h
+  echo '#define RELEASE "SlackBuild"' > $PRGNAM-$VERSION/release.h
+
+  # Fix building
+  sed -i 's|CXX_STANDARD 11|CXX_STANDARD 17|' $PRGNAM-$VERSION/CMakeLists.txt
 
   # Autodetect options
   if [[ ! -v QT6 && "$SLACKVER" == "current" ]]; then
