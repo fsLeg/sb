@@ -2,12 +2,12 @@
 
 PRGNAM="yubico-authenticator-bin"
 PRGNAME="${PRGNAM%-bin}"
-VERSION="7.5.0"
+VERSION="7.5.2"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Yubico Authenticator for Desktop"
 HOMEPAGE="https://www.yubico.com/products/yubico-authenticator/"
 DOWNLOAD="https://developers.yubico.com/yubioath-flutter/Releases/${PRGNAME}-${VERSION}-linux-${PLATFORM}.tar.gz"
-SHA256SUM="4fa2be54df0dd605ad19cc11db43cc08f5621513dba2e41c97cd1142c32289cb"
+SHA256SUM="94303a5745d181cde14adfd72d050a00561f4e779a824b8ad9c4b6ff77f82ac2"
 REQUIRES=(pcsc-lite ccid)
 CONFLICTS=(yubico-authenticator)
 
