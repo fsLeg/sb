@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="fooyin"
-VERSION="0.16.1"
+VERSION="0.16.2"
 BUILD="${BUILD:-1}"
 DESCRIPTION="customisable music player"
 HOMEPAGE="https://fooyin.org/"
 DOWNLOAD="https://github.com/fooyin/fooyin/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="c31623f55a3a9c99c650c1a2b2de88604bbccdfb0e5d67b80e1bbc157f6978f7"
+SHA256SUM="4b27dde2e12ba1be89cdfda5a3481983b7ffe39556ed7e3aa4f89c815530e482"
 REQUIRES=(qt6)
 OPTIONAL=(KDSingleApplication libebur128 libgme libopenmpt soundtouch soxr)
 
