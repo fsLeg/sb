@@ -2,7 +2,7 @@
 
 PRGNAM="yubico-authenticator"
 SRCNAM="yubioath-flutter"
-VERSION="7.5.0"
+VERSION="7.5.2"
 FLUTTERVER="3.47.8"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Yubico Authenticator for Desktop"
