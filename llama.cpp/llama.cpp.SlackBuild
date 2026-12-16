@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="llama.cpp"
-VERSION="1.1.1"
+VERSION="1.2.0"
 BUILD="${BUILD:-1}"
 DESCRIPTION="LLM inference in C/C++"
 HOMEPAGE="https://llama-cpp.com/"
 DOWNLOAD="https://github.com/ggml-org/llama.cpp/archive/$([[ "${VERSION::1}" != "b" ]] && echo v || :)${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="fc070bab744397dba8bff7caf1b14346ff6305418da6a456ac5b74e293e4ed7b"
+SHA256SUM="37b7738ab4410424bc0534720c39b9cfd0157f2ee99f971b2428f512c386f895"
 OPTIONAL=(cudatoolkit_13 "nodejs|nodejs22|nodejs24-bin" "OpenBLAS|openblas" openvino rocmtoolkit_7)
 
 unpack () {
