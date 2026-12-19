@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="chatbox"
-VERSION="1.24.4"
+VERSION="1.25.1"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Powerful AI Client"
 HOMEPAGE="https://chatboxai.app/"
 DOWNLOAD="https://github.com/chatboxai/chatbox/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="b9bda0b2a01fec6607e889cb63b7c2873725f1df25e11db16f68f02eba8d0503"
+SHA256SUM="a8c3fec7ea2bb4b81e6643f1d85f47f4eb4b844712c3739eace248edf9cea24b"
 BUILD_REQUIRES=("nodejs|nodejs22")
 
 unpack () {
@@ -18,12 +18,15 @@ unpack () {
   corepack enable --install-directory $COREPACK_HOME/bin
   export PATH="$COREPACK_HOME/bin:$PATH"
 
+  # fix module fetching
+  export npm_config_registry="https://registry.npmjs.org"
+  echo "registry=${npm_config_registry}" >> $PRGNAM-$VERSION/.npmrc
+
   # fix electron fetching
   sed -i '/UPDATE_CHANNEL/d' $PRGNAM-$VERSION/electron-builder.yml
 
-  # they broke their own script:
-  # https://github.com/chatboxai/chatbox/commit/99285c7f0cf14b07bf7c5c049fe76f4c895dc9e3
-  patch -R -d $PRGNAM-$VERSION -p1 -i $CWD/99285c7f0cf14b07bf7c5c049fe76f4c895dc9e3.patch
+  # fix building
+  sed -i "/pnpmVersions.size/,/}/d" $PRGNAM-$VERSION/.erb/scripts/ensure-app-deps.cjs
 }
 
 build () {
