@@ -1,18 +1,18 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="fdpowermon"
-VERSION="1.20"
+VERSION="1.21"
 BUILD="${BUILD:-1}"
 DESCRIPTION="simple battery power monitor for laptops with ACPI"
-HOMEPAGE="https://github.com/yoe/fdpowermon"
-DOWNLOAD="https://github.com/yoe/fdpowermon/archive/${PRGNAM}-${VERSION}/${PRGNAM}-${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="564c739fa5bab315fb588f540ec357073545f22ab7da99ac220e3b58a6c89471"
+HOMEPAGE="https://salsa.debian.org/wouter/fdpowermon"
+DOWNLOAD="http://deb.debian.org/debian/pool/main/f/${PRGNAM}/${PRGNAM}_${VERSION}.tar.xz"
+SHA256SUM="775d099a8341503952f72c8435292e83fb7367ef18bfc740c431f5a1f131a43c"
 REQUIRES=(acpi perl-Gtk3)
 ARCH="noarch"
 
 unpack () {
-  $UNTAR $CWD/$PRGNAM-$PRGNAM-$VERSION.tar.gz
-  mv $PRGNAM-$PRGNAM-$VERSION $PRGNAM-$VERSION
+  $UNTAR $CWD/${PRGNAM}_$VERSION.tar.xz
+  mv $PRGNAM $PRGNAM-$VERSION
 }
 
 build () {
