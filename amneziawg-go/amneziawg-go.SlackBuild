@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="amneziawg-go"
-VERSION="3.1.20261116"
+VERSION="3.1.20261221"
 BUILD="${BUILD:-1}"
 DESCRIPTION="AmneziaWG VPN protocol"
 HOMEPAGE="https://github.com/amnezia-vpn/amneziawg-go"
 DOWNLOAD="https://github.com/amnezia-vpn/amneziawg-go/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="5390f79949b9972669d006de95778ea9883fc16f7712a8b9ebfe63f96b52cf57"
+SHA256SUM="f1cb0948926af76ba7883899d36dc43bb263e5ee37660b25e6270b2fc1a2bfed"
 BUILD_REQUIRES=(google-go-lang)
 SUGGESTS=(amneziawg-tools)
 
