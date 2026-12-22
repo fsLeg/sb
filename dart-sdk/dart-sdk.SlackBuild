@@ -1,7 +1,7 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="dart-sdk"
-VERSION="3.14.0"
+VERSION="3.14.4"
 BUILD="${BUILD:-1}"
 DESCRIPTION="SDK for application programming language"
 HOMEPAGE="https://dart.dev/"
@@ -10,7 +10,7 @@ DOWNLOAD="git+https://github.com/dart-lang/sdk.git \
           https://storage.googleapis.com/dart-archive/channels/stable/release/$VERSION/api-docs/dartdocs-gen-api.zip"
 SHA256SUM="-
            -
-           3b9f63378ee8ab34faed476d22b2cdabcfa4406fbfd58fd87deb53818e5c336f"
+           ad55025a0733609ad9340b3e1b6e4c0e27e059b8d874c635a7701ed8d67367b5"
 CONFLICTS=(dart-sdk-bin)
 
 unpack () {
