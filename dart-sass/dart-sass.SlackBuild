@@ -1,14 +1,14 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="dart-sass"
-VERSION="2.2.0"
+VERSION="2.3.0"
 EMBEDDED_PROTOCOL_VERSION="3.4.0"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Dart implementation of Sass"
 HOMEPAGE="https://sass-lang.com/dart-sass"
 DOWNLOAD="https://github.com/sass/dart-sass/archive/${VERSION}/${PRGNAM}-${VERSION}.tar.gz \
           https://github.com/sass/sass/archive/embedded-protocol-${EMBEDDED_PROTOCOL_VERSION}/sass-embedded-protocol-${EMBEDDED_PROTOCOL_VERSION}.tar.gz"
-SHA256SUM="f2e7df29505f0420769accae34896b5def0b4b543dbdadd37abcf10c78cb0925
+SHA256SUM="cd7cc45b865709b8079dec380af1dd2479cc073a943ee0deb94e97067c4c53c7
            fc83f0ba13ecd5fee23566aa7372b8c5a369a8cc4840cb7fd4d8f2c752480c9b"
 BUILD_REQUIRES=(buf dart-sdk)
 SKIP_STRIP="1"
