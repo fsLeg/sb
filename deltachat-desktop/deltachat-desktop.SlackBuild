@@ -1,22 +1,40 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="deltachat-desktop"
-VERSION="2.73.0"
+VERSION="2.73.1"
 BUILD="${BUILD:-1}"
 DESCRIPTION="decentralized private messenger"
 HOMEPAGE="https://delta.chat"
-DOWNLOAD="git+https://github.com/deltachat/${PRGNAM}.git"
-SHA256SUM="-"
+DOWNLOAD="https://github.com/deltachat/${PRGNAM}/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
+SHA256SUM="7551187a018e4e8239054aa3d57c5b033e49afb02d1f564732196374409c340a"
 BUILD_REQUIRES=("nodejs|nodejs22|nodejs24-bin")
 
 unpack () {
-  git clone $CWD/deltachat-desktop.git $PRGNAM-$VERSION
-  git -C $PRGNAM-$VERSION -c advice.detachedHead=false checkout v$VERSION
+  $UNTAR $CWD/$PRGNAM-$VERSION.tar.gz
 
   corepack install --global "$(node -p "require('./$PRGNAM-$VERSION/package.json').packageManager")"
   mkdir -p $COREPACK_HOME/bin
   corepack enable --install-directory $COREPACK_HOME/bin
   export PATH="$COREPACK_HOME/bin:$PATH"
+
+  # Sidestep git requirement
+  mkdir -p $TMP/.bin
+	cat <<EOF > $TMP/.bin/git
+#!/bin/bash
+case "\$1" in
+  describe)
+    echo v$VERSION
+    ;;
+  symbolic-ref)
+    exit 128
+    ;;
+  *)
+    /usr/bin/git "\$@"
+    ;;
+esac
+EOF
+  chmod +x $TMP/.bin/git
+  export PATH="$TMP/.bin:$PATH"
 }
 
 build () {
