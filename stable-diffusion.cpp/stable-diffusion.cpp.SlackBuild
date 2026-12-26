@@ -1,14 +1,14 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="stable-diffusion.cpp"
-VERSION="1300"
-HASH="43c763e"
+VERSION="1307"
+HASH="0a45f1e"
 TARNAM="${PRGNAM}-master-${VERSION}-${HASH}"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Diffusion model inference in pure C/C++"
 HOMEPAGE="https://github.com/leejet/stable-diffusion.cpp"
 DOWNLOAD="https://github.com/leejet/stable-diffusion.cpp/archive/master-${VERSION}-${HASH}/${TARNAM}.tar.gz"
-SHA256SUM="092675a2ce35f6e47d23dde0d3ab2091083cd9c9392853cd4d1468822ab434e0"
+SHA256SUM="9956531a1e73635b66c743d1db99d229a1bc8c4e0b269c75dc155f53b974826b"
 OPTIONAL=(cudatoolkit_13 "nodejs|nodejs22|nodejs24-bin" "OpenBLAS|openblas" rocmtoolkit_7)
 PKGVER="r${VERSION}_${HASH}"
 
@@ -28,6 +28,9 @@ unpack () {
 
   # remove version autodetection
   sed -i '/find_program(GIT_EXE/d' $PRGNAM-$VERSION/CMakeLists.txt
+
+  # fix building r1307
+  sed -i '1i\#include <algorithm>' $PRGNAM-$VERSION/ggml/src/ggml-cuda/conv-transpose-1d.cu
 
   # Autodetect options
   if [[ ! -v CUDA ]] && command -v nvcc &> /dev/null; then
