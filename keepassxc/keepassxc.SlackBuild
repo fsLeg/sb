@@ -1,0 +1,33 @@
+# Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
+
+PRGNAM="keepassxc"
+VERSION="2.8.0"
+BUILD="${BUILD:-1}"
+DESCRIPTION="cross-platform password manager"
+HOMEPAGE="https://keepassxc.org/"
+DOWNLOAD="https://github.com/keepassxreboot/${PRGNAM}/releases/download/${VERSION}/${PRGNAM}-${VERSION}-src.tar.xz"
+SHA256SUM="4ed4b77d375f021fc04648c257fedfb41dc13c6bd5c4965d8ded31284c9c653c"
+REQUIRES=(Botan libminizip pcsc-lite)
+
+unpack () {
+  tar xfv $CWD/$PRGNAM-$VERSION-src.tar.xz
+}
+
+build () {
+  cmake \
+    -DCMAKE_INSTALL_PREFIX=$_PREFIX \
+    -DCMAKE_INSTALL_MANDIR=$_PREFIX/man \
+    -DKEEPASSXC_BUILD_TYPE=Release \
+    -DKPXC_FEATURE_UPDATES=OFF \
+    -DWITH_CCACHE=ON \
+    -B build
+  cmake --build build
+
+  DESTDIR=$PKG cmake --install build
+  sed -i '/Version/s/1.5/1.0/
+          s/SingleMainWindow/X-&/' \
+    $PKG/$_PREFIX/share/applications/org.keepassxc.KeePassXC.desktop
+
+  install -Dm644 -t $PKGDOC \
+    CHANGELOG.md COPYING LICENSE.* README.md SECURITY.md
+}
