@@ -1,0 +1,19 @@
+Sublime Text is a text and source code editor featuring a minimal
+interface, syntax highlighting and code folding with native support for
+numerous programming and markup languages, search and replace with
+support for regular expressions, an integrated terminal/console window,
+and customizable themes. Available for Windows, macOS, and Linux, its
+functionality can be expanded with plugins written in Python.
+Community-contributed plugins can be downloaded and installed via a
+built-in Package Control system, or written by the user via a Python
+API. Sublime Text is proprietary software, but can be downloaded for
+free and used as an evaluation version with no time limit.
+
+Features of Sublime Text include quick navigation to symbols, lines, or
+project files; a "command palette" with adaptive matching for quick
+keyboard invocation of frequently used commands; simultaneous editing;
+a Python-based API for plugins; project- and syntax-specific
+preferences; extensive customizability via JSON settings files,
+including project- and platform-specific settings; cross-platform
+support (Windows, macOS, and Linux) and support for writing
+cross-platform plugins; and support for TextMate language grammars.

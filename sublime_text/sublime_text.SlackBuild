@@ -1,0 +1,34 @@
+# Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
+
+PRGNAM="sublime_text"
+VERSION="4215"
+BUILD="${BUILD:-1}"
+DESCRIPTION="sophisticated text editor for code, markup and prose"
+HOMEPAGE="https://www.sublimetext.com/"
+DOWNLOAD="https://download.sublimetext.com/${PRGNAM}_build_${VERSION}_${PLATFORM}.tar.xz"
+SHA256SUM="c153f418d3ab26b90ecce8c02a82e4e961025ed7a65f7e25060a5457d43e88d9"
+SKIP_STRIP=1
+
+unpack () {
+  mkdir $PRGNAM-$VERSION
+}
+
+build () {
+  install -d $PKG/opt $PKG/$_PREFIX/bin
+  tar xfv $CWD/${PRGNAM}_build_${VERSION}_$PLATFORM.tar.xz -C $PKG/opt
+  install -Dm644 $PKG/opt/$PRGNAM/$PRGNAM.desktop $PKG/$_PREFIX/share/applications/com.${PRGNAM/_/}.desktop
+  sed -i '/OnlyShowIn/d
+          s/Categories.*/&Utility;/' \
+    $PKG/$_PREFIX/share/applications/com.${PRGNAM/_/}.desktop
+  cat << EOF > $PKG/$_PREFIX/bin/subl
+#!/bin/sh
+exec /opt/$PRGNAM/$PRGNAM --fwdargv0 "\$0" "\$@"
+EOF
+  chmod 755 $PKG/$_PREFIX/bin/subl
+  for geometry in 16x16 32x32 48x48 128x128 256x256; do
+    install -Dm644 -t $PKG/$_PREFIX/share/icons/hicolor/$geometry/apps \
+      $PKG/opt/$PRGNAM/Icon/$geometry/${PRGNAM/_/-}.png
+  done
+  install -m644 -t $PKGDOC \
+    $PKG/opt/$PRGNAM/{attribution,changelog}.txt
+}

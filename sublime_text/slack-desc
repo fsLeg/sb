@@ -1,0 +1,20 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+            |-----handy-ruler------------------------------------------------------|
+sublime_text: sublime_text (sophisticated text editor for code, markup and prose)
+sublime_text:
+sublime_text: Sublime Text is a source code editor written in C++ and Python with
+sublime_text: native support for many programming and markup languages. Its minimal
+sublime_text: interface features syntax highlighting, code folding, simultaneous
+sublime_text: editing and regex-powered search and replace, and a command palette
+sublime_text: for quick keyboard invocation of common tasks. Functionality can be
+sublime_text: extended with plugins written in Python via a Python API, with plugins
+sublime_text: installable through Package Control. Sublime Text is proprietary
+sublime_text: software; it can be evaluated at no cost for any length of time, and a
+sublime_text: license key removes the nag.
+
