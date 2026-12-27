@@ -146,6 +146,7 @@ export LDFLAGS="-fuse-ld=$(for file in /usr/bin/ld.?old; do [[ -e "$file" ]] && 
 export npm_config_cache="${XDG_CONFIG_CACHE}/npm"
 export npm_config_nodedir="/usr"
 export COREPACK_HOME="${TMP}/.corepack"
+export NODE_COMPILE_CACHE="${TMPDIR}/node-compile-cache"
 
 ## Yarn
 export YARN_CACHE_FOLDER="${XDG_CONFIG_CACHE}/yarn"
