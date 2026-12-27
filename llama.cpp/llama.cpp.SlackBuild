@@ -2,7 +2,7 @@
 
 PRGNAM="llama.cpp"
 VERSION="1.2.0"
-BUILD="${BUILD:-1}"
+BUILD="${BUILD:-2}"
 DESCRIPTION="LLM inference in C/C++"
 HOMEPAGE="https://llama-cpp.com/"
 DOWNLOAD="https://github.com/ggml-org/llama.cpp/archive/$([[ "${VERSION::1}" != "b" ]] && echo v || :)${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
@@ -40,10 +40,6 @@ unpack () {
     OPENVINO="yes"
   fi
 
-  if [[ ! -v WEBUI ]] && command -v node &> /dev/null; then
-    WEBUI="yes"
-  fi
-
   # Set the options
   if [[ "$CUDA" == "yes" ]]; then
     USE_CUDA="-DGGML_CUDA=ON"
@@ -70,8 +66,13 @@ unpack () {
     REQUIRES+=(openvino)
   fi
 
-  if [[ "$WEBUI" != "yes" ]]; then
+  if [[ "${WEBUI:-yes}" != "yes" ]]; then
     USE_WEBUI="-DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF"
+  elif command -v node &> /dev/null; then
+    USE_WEBUI="-DLLAMA_BUILD_UI=ON -DLLAMA_USE_PREBUILT_UI=OFF"
+    pushd $PRGNAM-$VERSION/ui/apps/chat
+      npm install --package-lock-only
+    popd
   fi
 }
 
@@ -103,6 +104,9 @@ build () {
 
   # workaround for not picking up own libraries
   patchelf --set-rpath "\$ORIGIN/../lib$LIBDIRSUFFIX" $PKG/$_PREFIX/bin/*
+
+  install -d $PKG/$_PREFIX/share/bash-completion/completions
+  $PKG/$_PREFIX/bin/llama-cli --completion-bash > $PKG/$_PREFIX/share/bash-completion/completions/$PRGNAM
 
   cp -a -t $PKGDOC \
     AGENTS.md AUTHORS CODEOWNERS CONTRIBUTING.md LICENSE README.md SECURITY.md docs/
