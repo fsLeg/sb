@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="amnezia-client"
-VERSION="5.1.1.10"
+VERSION="5.1.2.1"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Amnezia VPN client for desktop"
 HOMEPAGE="https://amnezia.org"
 DOWNLOAD="https://github.com/amnezia-vpn/amnezia-client/archive/${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="1d973c987285780f0e2f3d5d76d15c3d9b2ecc23ca865b605f6bd49be2ef095c"
+SHA256SUM="4f912718815c5ffc850171e6b9ea40801ebe31b00dd99ece94aaf14f7f79036f"
 
 unpack () {
   if [ ! "$SLACKVER" = "current" ]; then
