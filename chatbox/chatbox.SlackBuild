@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="chatbox"
-VERSION="1.25.2"
+VERSION="1.25.3"
 BUILD="${BUILD:-1}"
 DESCRIPTION="Powerful AI Client"
 HOMEPAGE="https://chatboxai.app/"
 DOWNLOAD="https://github.com/chatboxai/chatbox/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="a316a39a0b46c01d228c568c29c62bb832aee1d5ceace612a76ae4d640459939"
+SHA256SUM="95f698ad4c195ce3ed6719900850e0efc324fdb6223cce18074cfacec374c493"
 BUILD_REQUIRES=("nodejs|nodejs22")
 
 unpack () {
