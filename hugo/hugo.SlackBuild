@@ -1,12 +1,12 @@
 # Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
 
 PRGNAM="hugo"
-VERSION="0.173.2"
+VERSION="0.174.0"
 BUILD="${BUILD:-1}"
 DESCRIPTION="static HTML and CSS website generator written in Go"
 HOMEPAGE="https://gohugo.io/"
 DOWNLOAD="https://github.com/gohugoio/hugo/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
-SHA256SUM="c6443f0e4a8334f1001f19d9a615597135bb033df1a03d6ad932b92cb739219f"
+SHA256SUM="9f1c0147d830f005344edffde773c983598157ab1c7864865449f4eb9f67f5d9"
 BUILD_REQUIRES=(google-go-lang)
 SUGGESTS=(dart-sass)
 
