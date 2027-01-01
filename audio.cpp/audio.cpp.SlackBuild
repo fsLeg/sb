@@ -1,0 +1,72 @@
+# Maintainer: Vladislav 'fsLeg' Borisov <fsleg at t-rg dot ws>
+
+PRGNAM="audio.cpp"
+VERSION="0.9.10-preview"
+BUILD="${BUILD:-1}"
+DESCRIPTION="High-performance C++ audio inference framework"
+HOMEPAGE="https://github.com/0xShug0/audio.cpp"
+DOWNLOAD="https://github.com/0xShug0/audio.cpp/archive/v${VERSION}/${PRGNAM}-${VERSION}.tar.gz"
+SHA256SUM="b76273debd9984ada9cad6713640611941775bb6cbe18fb92f922a6ac8709a2c"
+OPTIONAL=(cudatoolkit_13 rocmtoolkit_7)
+PKGVER="${VERSION//-/_}"
+
+unpack () {
+  $UNTAR $CWD/$PRGNAM-$VERSION.tar.gz
+
+  # Autodetect options
+  if [[ ! -v CUDA ]] && command -v nvcc &> /dev/null; then
+    CUDA="yes"
+  fi
+
+  if [[ ! -v HIP ]] && command -v hipconfig &> /dev/null; then
+    HIP="yes"
+  fi
+
+  if [[ ! -v VULKAN ]] && pkg-config --atleast-version=1.4 vulkan; then
+    VULKAN="yes"
+  fi
+
+  # Set the options
+  if [[ "$CUDA" == "yes" ]]; then
+    USE_CUDA="-DENGINE_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=native"
+    REQUIRES+=(cudatoolkit_13)
+  fi
+
+  if [[ "$HIP" == "yes" ]]; then
+    USE_HIP="-DENGINE_ENABLE_HIP=ON"
+    REQUIRES+=(rocmtoolkit_7)
+  fi
+
+  if [[ "$VULKAN" == "yes" ]]; then
+    USE_VULKAN="-DENGINE_ENABLE_VULKAN=ON"
+    REQUIRES+=("vulkan-sdk >= 1.4")
+  fi
+}
+
+build () {
+  cmake -B build \
+        -DCMAKE_C_FLAGS="$SLKCFLAGS" \
+        -DCMAKE_CXX_FLAGS="$SLKCFLAGS" \
+        -DCMAKE_INSTALL_PREFIX="$_PREFIX" \
+        -DCMAKE_BUILD_TYPE=Release \
+        $USE_CUDA \
+        $USE_HIP \
+        $USE_VULKAN \
+        -DAUDIOCPP_DEPLOYMENT_BUILD=ON \
+        -DGGML_LTO=ON \
+        -Wno-dev \
+        -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_CUDA_COMPILER_LAUNCHER=ccache
+  cmake --build build
+
+  DESTDIR=$PKG \
+  cmake --install build
+  install -Dm755 -t $PKG/$_PREFIX/bin build/bin/*
+  patchelf --remove-rpath $PKG/$_PREFIX/bin/*
+
+  # ggml is built statically into the binaries
+  find $PKG -name "*.a" -type f -delete
+  rm -r $PKG/$_PREFIX/{include,lib$LIBDIRSUFFIX}
+
+  cp -a -t $PKGDOC \
+    CONTRIBUTING.md LICENSE README.md docs/
+}

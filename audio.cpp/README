@@ -1,0 +1,10 @@
+audio.cpp is a high-performance C++ audio inference framework built
+on top of ggml, designed to make modern local audio models practical,
+portable, and fast.
+
+If you have vulkan-sdk 1.4+, vulkan backend will be built, use VULKAN=no
+to disable.
+
+Optional dependencies (autodetected):
+- cudatoolkit_13 - for CUDA backend, use CUDA=no to disable
+- rocmtoolkit_7 - for HIP backend, use HIP=no to disable
